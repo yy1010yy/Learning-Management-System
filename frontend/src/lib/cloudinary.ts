@@ -10,8 +10,11 @@ import { TextStyle } from '@cloudinary/url-gen/qualifiers/textStyle'
 
 const cld = new Cloudinary({ cloud: { cloudName: CLOUDINARY_CLOUD_NAME }});
 
-export const bannerPhoto = (imageCldPubId: string, name: string) =>
-  cld
+export const bannerPhoto = (imageCldPubId: string, name: string) => {
+  if (!imageCldPubId || !name) {
+    throw new Error('imageCldPubId and name are required for bannerPhoto.');
+  }
+  return cld
     .image(imageCldPubId)
     .resize(fill())
     .delivery(format("auto"))
@@ -29,7 +32,4 @@ export const bannerPhoto = (imageCldPubId: string, name: string) =>
           .offsetX(0.02),
       ),
     );
-
-
-
-// JSM until 7:17:25
+}

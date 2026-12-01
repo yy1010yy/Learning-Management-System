@@ -57,8 +57,22 @@ const Show = () => {
 
       <div className="banner">
         {bannerUrl ? (
-          <AdvancedImage alt="Class Banner" cldImg={bannerPhoto(
-            bannerCldPubId ?? '', name)} />
+          bannerUrl?.includes("res.cloudinary.com") && 
+          bannerCldPubId ? (
+            <AdvancedImage 
+              alt="Class Banner" 
+              cldImg={bannerPhoto(
+                bannerCldPubId ?? '', 
+                name
+              )} 
+            />
+          ) : (
+            <img
+              src={bannerUrl}
+              alt={name}
+              loading="lazy"
+            />
+          )
         ) : (
           <div className="placeholder" />
         )}
@@ -75,7 +89,7 @@ const Show = () => {
           <div>
             <Badge variant="outline">{capacity} spots</Badge>
             <Badge
-              variant={status == "active" ? "default" : "secondary"}
+              variant={status === "active" ? "default" : "secondary"}
               data-status={status}
             >
               {status.toUpperCase()}
